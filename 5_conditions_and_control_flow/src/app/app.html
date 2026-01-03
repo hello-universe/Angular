@@ -1,0 +1,99 @@
+<button (click)="toggleBoxDisplay()">{{(displayBox?'Hide':'Show') + ' Box'}}</button>
+@if(displayBox){
+<div id="box">
+</div>
+}
+<br>
+<br>
+
+<button (click)="toggleBlueBox()">{{'Show '+(isBlueBox2?'Green':'Blue')+' box'}}</button>
+@if(isBlueBox2){
+<div style="width: 200px; height: 200px; background-color: blue;"></div>
+}
+@else{
+<div style="width: 200px; height: 200px; background-color: green;"></div>
+}
+<br>
+<br>
+
+<h2>Else if Control flow</h2>
+<div class="container">
+    <div class="buttons-and-input">
+        <button (click)="changeBox3Color('1')">Red</button>
+        <button (click)="changeBox3Color('2')">Green</button>
+        <button (click)="changeBox3Color('3')">Yellow</button>
+        <button (click)="changeBox3Color('4')">Other</button>
+        <input type="text" #inputField (input)="changeBox3Color(inputField.value)">
+    </div>
+    @if(colorValue === '1'){
+    <div style="width: 200px; height: 200px; background-color: red;"></div>
+    }
+    @else if(colorValue === '2'){
+    <div style="width: 200px; height: 200px; background-color: green;"></div>
+    }
+    @else if(colorValue === '3'){
+    <div style="width: 200px; height: 200px; background-color: yellow;"></div>
+    }
+    @else{
+    <div style="width: 200px; height: 200px; background-color: black;"></div>
+    }
+</div>
+
+<hr>
+<h2>Switch Case Demo</h2>
+
+
+<div class="container">
+    <div class="buttons-and-input">
+        <button (click)="changeCaseValue(1)">case 1</button>
+        <button (click)="changeCaseValue(2)">case 2</button>
+        <button (click)="changeCaseValue(3)">Other</button>
+
+    </div>
+
+    @switch (caseValue) {
+    @case(1){
+    <h2>This is case 1</h2>
+    }
+    @case(2){
+    <h2>This is case 2</h2>
+    }
+    @default {
+    <h2>This is default case</h2>
+    }
+    }
+</div>
+
+<hr>
+<h2>For loop</h2>
+@for (user of users; track $index; let cnt = $count) {
+    <!-- These variables are always available with these names, but can be aliased via a let segment. The aliasing is especially useful in case of using nested @for blocks where contextual variable names could collide. -->
+<div style="display: flex; gap: 0.5rem; align-items: center;">
+    <p>{{$index}}</p>
+    <h3>{{user}}</h3>
+    <p>{{cnt}}</p>
+    <p>{{$first}}</p>
+    <p>{{$last}}</p>
+    <p>{{$even}}</p>
+    <p>{{$odd}}</p>
+</div>
+}
+
+<hr>
+<h2>Looping an array of object</h2>
+@for (student of students; track $index) {
+    <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <p>{{student.name}}</p>
+        <p>{{student.dob}}</p>
+        <p>{{student.email}}</p>
+    </div>
+}
+
+<hr>
+<h2>Looping empty array</h2>
+@for(emptyUser of emptyUsers; track $index){
+    <div>{{emptyUser}}</div>
+}
+@empty {
+    <div>No users found in emptyUsers array</div>
+}

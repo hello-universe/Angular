@@ -1,0 +1,19 @@
+#box{
+    height: 200px;
+    width: 200px;
+    background-color: red;
+}
+
+button{
+    cursor: pointer;
+}
+
+.container{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.buttons-and-input{
+    display: flex;
+    gap: 0.5rem;
+}

@@ -1,0 +1,32 @@
+<h1>Hello</h1>
+<br>
+<br>
+<button (click)="handleMouseEvent($event)">Click me</button>
+<br>
+<br>
+<div id="box1" (mouseenter)="handleMouseEvent($event)"></div>
+<br>
+<div id="box2" (mouseleave)="handleMouseEvent($event)"></div>
+<br>
+<input type="text" name="" id="" placeholder="Input event demo" (input)="handleInputEvent($event)">
+<br>
+<br>
+<div class="name">Name of user: {{displayName}}</div>
+<input type="text" placeholder="Enter your name" style="padding: 2px 5px; font-size: 24px;" (input)="handleInputEvent($event)">
+<br>
+<br>
+<button (click)="handleGetName()">Get Value</button>
+<img [src]="imagePath" style="width: 200px; width: 200px;" alt="">
+
+<br>
+<br>
+
+<input type="text" #inputEmail placeholder="Enter your email" style="padding: 2px 5px; font-size: 24px;" (input)="handleInputEvent($event)">
+<br>
+<br>
+<button (click)="log(inputEmail.value)">Log value</button>
+
+<br>
+<br>
+<h2>Using the template reference variable in the same input</h2>
+<input type="text" #inputRandom (input)="log(inputRandom.value)">
